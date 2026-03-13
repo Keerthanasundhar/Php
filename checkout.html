@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Fishpedia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .hidden { display: none; }
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            z-index: 1000;
+            display: none;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed top-0 left-0 w-full z-50" style="background-color: aqua;">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" style="font-size: 30px; margin-left: -50px;"><b>FISHIPEDIA</b></a>
+            <ul class="flex space-x-6">
+                <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="index.php">Home</a></li>
+                <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="cart.html">Cart</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Checkout Form -->
+    <section class="py-24 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Checkout</h2>
+
+            <div id="checkout-items"></div>
+            <p class="text-lg font-semibold text-gray-700 mt-2">Store: <span id="store-name">N/A</span></p>
+            <p class="text-2xl font-semibold text-gray-700 mt-4">Total: ₹<span id="checkout-total">0</span></p>
+
+            <h3 class="text-xl font-semibold mt-6">Shipping Details</h3>
+            <form id="checkout-form" class="bg-gray-100 p-6 rounded-lg shadow-lg mt-4" action="place_order.php" method="POST">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="text" name="street_address" placeholder="Street Address" required>
+                <input type="text" name="city" placeholder="City" required>
+                <input type="text" name="state" placeholder="State/Province" required>
+                <input type="text" name="zip" placeholder="ZIP Code" required>
+
+                <!-- Payment Method -->
+                <select name="payment_method" id="payment-method" required onchange="togglePaymentFields()">
+                    <option value="payment">payment</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Scanner">Scanner</option>
+                </select>
+
+                <!-- Credit Card Fields -->
+                <div id="credit-card-fields" class="hidden">
+                    <input type="text" name="card_name" placeholder="Name on Card">
+                    <input type="text" name="card_number" placeholder="Card Number (16 digits)" pattern="\d{16}" maxlength="16">
+                    <input type="text" name="expiry_date" placeholder="Expiry Date (MM/YY)" pattern="\d{2}/\d{2}">
+                    <input type="text" name="cvv" placeholder="CVV (3 digits)" pattern="\d{3}" maxlength="3">
+                </div>
+
+                <!-- UPI Fields -->
+                <div id="upi-fields" class="hidden">
+                    <input type="text" name="upi_id" placeholder="Enter UPI ID">
+                </div>
+
+                <!-- Scanner Button -->
+                <div id="scanner-button" class="hidden">
+                    <button type="button" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition" onclick="showScanner()">
+                        Scan QR Code
+                    </button>
+                </div>
+
+                <!-- Hidden Inputs -->
+                <input type="hidden" name="order_details" id="order_details">
+                <input type="hidden" name="total_amount" id="total_amount">
+                <input type="hidden" name="store_name" id="store_name_input">
+
+                <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition">
+                    Place Order
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Scanner Popup -->
+    <div class="overlay" id="overlay"></div>
+    <div class="popup" id="scanner-popup">
+        <h2 class="text-xl font-semibold mb-4">Scan the QR Code</h2>
+        <img src="scan.png" alt="QR Code" class="mx-auto">
+        <button class="w-full bg-green-600 text-white py-2 rounded-lg mt-4 hover:bg-green-700" onclick="hideScanner()">
+            Back to Order
+        </button>
+    </div>
+
+    <script>
+        function togglePaymentFields() {
+            let method = document.getElementById("payment-method").value;
+            document.getElementById("credit-card-fields").classList.add("hidden");
+            document.getElementById("upi-fields").classList.add("hidden");
+            document.getElementById("scanner-button").classList.add("hidden");
+
+            if (method === "Credit Card") {
+                document.getElementById("credit-card-fields").classList.remove("hidden");
+            } else if (method === "UPI") {
+                document.getElementById("upi-fields").classList.remove("hidden");
+            } else if (method === "Scanner") {
+                document.getElementById("scanner-button").classList.remove("hidden");
+            }
+        }
+
+        function showScanner() {
+            document.getElementById("overlay").style.display = "block";
+            document.getElementById("scanner-popup").style.display = "block";
+        }
+
+        function hideScanner() {
+            document.getElementById("overlay").style.display = "none";
+            document.getElementById("scanner-popup").style.display = "none";
+        }
+
+        function loadCheckout() {
+            let checkoutItems = JSON.parse(localStorage.getItem("checkoutItems")) || [];
+            let storeName = localStorage.getItem("storeName") || "Unknown Store";
+            let total = checkoutItems.reduce((sum, item) => sum + parseFloat(item.price), 0);
+
+            document.getElementById("checkout-total").innerText = total;
+            document.getElementById("order_details").value = checkoutItems.map(i => `${i.name} - ₹${i.price}`).join(", ");
+            document.getElementById("total_amount").value = total;
+            document.getElementById("store-name").innerText = storeName;
+            document.getElementById("store_name_input").value = storeName;
+        }
+
+        window.onload = loadCheckout;
+    </script>
+
+</body>
+</html>

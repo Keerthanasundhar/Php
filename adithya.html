@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+
+  <title>FISHIPEDIA</title>
+
+  <!-- slider stylesheet -->
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+
+  <!-- fonts style -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,600,700&display=swap" rel="stylesheet">
+  <!-- Custom styles for this template -->
+  <link href="css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="css/responsive.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md fixed top-0 left-0 w-full z-50" style="background-color: aqua;">
+      <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="index.html" style="font-size: 30px; margin-left: -50px;"><b>FISHPEDIA</b></a>
+          <ul class="flex space-x-6">
+              <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="index.php">Home</a></li>
+              <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="product.html">Shops</a></li>
+              <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="about.html">About</a></li>
+              <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="contact.html">Contact</a></li>
+              <li class="relative">
+                  <a href="cart.html" class="text-gray-700 font-semibold hover:text-purple-700 flex items-center">
+                      <i class="fas fa-shopping-cart text-2xl"></i>
+                      <span id="cart-count" class="cart-badge hidden">0</span>
+                  </a>
+              </li>
+          </ul>
+      </div>
+  </nav>
+
+  <!-- Products Section -->
+  <section class="py-16" style="margin-top: 50px;">
+      <div class="container mx-auto px-6">
+          <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">ADITHYA AQUARIUM</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+              
+              <!-- Product 1 -->
+              <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                  <img src="images/Fighter1.jpg" alt="Male fighter" class="w-full h-64 object-cover rounded-lg">
+                  <h3 class="text-lg font-semibold text-gray-800 mt-4">FIGHTER</h3>
+                  <p class="text-purple-600 font-bold">₹100</p>
+                  <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" onclick="addToCart(1, 'FIGHTER', 'images/Fighter1.jpg', 100)">Add to Cart</button>
+              </div>
+
+              <!-- Product 2 -->
+              <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                  <img src="images/Female fighter.jpg" alt="Female fighter" class="w-full h-64 object-cover rounded-lg">
+                  <h3 class="text-lg font-semibold text-gray-800 mt-4">Female fighter</h3>
+                  <p class="text-purple-600 font-bold">₹80</p>
+                  <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" onclick="addToCart(2, 'Female fighter', 'images/Female fighter.jpg', 80)">Add to Cart</button>
+              </div>
+
+              <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                  <img src="images/Goldfish.JPG" alt="Goldfish" class="w-full h-64 object-cover rounded-lg">
+                  <h3 class="text-lg font-semibold text-gray-800 mt-4"> Goldfish</h3>
+                  <p class="text-purple-600 font-bold">₹120</p>
+                  <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" onclick="addToCart(2, ' Goldfish', 'images/Goldfish.JPG', 120)">Add to Cart</button>
+              </div>
+              <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                  <img src="images/Angel1.jpg" alt="Angel" class="w-full h-64 object-cover rounded-lg">
+                  <h3 class="text-lg font-semibold text-gray-800 mt-4">Angel</h3>
+                  <p class="text-purple-600 font-bold">₹75</p>
+                  <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" onclick="addToCart(2, 'Angel', 'images/Angel1.jpg', 75)">Add to Cart</button>
+              </div>
+              <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                  <img src="images/Flowerhornn.jpg" alt="Flowerhorn" class="w-full h-64 object-cover rounded-lg">
+                  <h3 class="text-lg font-semibold text-gray-800 mt-4">Flowerhorn</h3>
+                  <p class="text-purple-600 font-bold">₹160</p>
+                  <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" onclick="addToCart(2, 'Flowerhorn', 'images/Flowerhornn.jpg', 160)">Add to Cart</button>
+              </div>
+              <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                  <img src="images/Koi guppies 1.jpg" alt="Aari Blouse Design 2" class="w-full h-64 object-cover rounded-lg">
+                  <h3 class="text-lg font-semibold text-gray-800 mt-4">Koi guppies</h3>
+                  <p class="text-purple-600 font-bold">₹140</p>
+                  <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" onclick="addToCart(2, 'Koi guppies', 'images/Koi guppies 1.jpg', 140)">Add to Cart</button>
+              </div>
+              
+              <!-- More Products Here -->
+              
+          </div>
+      </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 py-6 mt-10 text-white">
+      <div class="container mx-auto text-center">
+          <p>© 2025 Fishipedia . All rights reserved.</p>
+      </div>
+  </footer>
+
+  <script>
+      function updateCartCount() {
+          let cart = JSON.parse(localStorage.getItem("cart")) || [];
+          let cartCount = cart.length;
+          let cartBadge = document.getElementById("cart-count");
+          if (cartCount > 0) {
+              cartBadge.classList.remove("hidden");
+              cartBadge.innerText = cartCount;
+          } else {
+              cartBadge.classList.add("hidden");
+          }
+      }
+
+      function addToCart(id, name, image, price) {
+          let cart = JSON.parse(localStorage.getItem("cart")) || [];
+          cart.push({ id, name, image, price });
+          localStorage.setItem("cart", JSON.stringify(cart));
+          updateCartCount();
+          alert(name + " added to cart!");
+      }
+
+      window.onload = updateCartCount;
+  </script>
+
+</body>
+</html>

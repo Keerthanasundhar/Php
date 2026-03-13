@@ -1,0 +1,199 @@
+<?php
+session_start();
+if (!isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ornamental fish</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+    <style>
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hover-scale {
+            transition: transform 0.3s ease-in-out;
+        }
+        .hover-scale:hover {
+            transform: scale(1.08);
+        }
+        #loading {
+            display: flex;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-purple-100 to-pink-50">
+
+    <!-- Loading Screen -->
+    <div id="loading" class="fixed inset-0 flex items-center justify-center bg-white z-50">
+        <img src="loading.gif" alt="Loading..." class="w-16 h-16">
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed top-0 left-0 w-full z-50" style="background-color: aqua;">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.php" style="font-size: 30px; margin-left: 50px;"><b>FISHIPEDIA</b></a>
+            <ul class="flex space-x-6">
+                <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="index.php">Home</a></li>
+                <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="about.html">About</a></li>
+
+                <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="product.html">Shops</a></li>
+                <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="logout.php">logout</a></li>
+
+                <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="contact.html">Contact</a></li>
+                <li class="relative">
+                    <a href="cart.html" class="text-gray-700 font-semibold hover:text-purple-700 flex items-center">
+                        <i class="fas fa-shopping-cart text-2xl"></i>
+                        <span id="cart-count" class="cart-badge hidden">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative py-40 text-center bg-cover bg-center flex flex-col items-center justify-center" style="background-color: white;"">
+        <div class="absolute inset-0 bg-gradient-to-r from-white/90 to-white/60"></div>
+        <div class="container mx-auto px-6 relative z-10 fade-in">
+            <h1 class="text-6xl font-extrabold text-gray-900 mb-4">ORNAMENTAL FISH </h1>
+            <h4 class="text-lg text-gray-700 mb-8" style="font-weight: 200;">Ornamental fish are beautiful and fascinating creatures that bring joy to those who care for them ,while also providing a calming atmosphere whereever they are displayed</h4>
+            <img src="images/Fighter1.jpg" alt="" height="200px" width="400px" style="margin-left: 500px;">
+    </section>
+
+     <!-- Why Choose Us -->
+     <section class="py-16 bg-white-100" style="background-color: white;">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">ADVANTAGE</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center hover-scale">
+                    <img src="images/o1.png" style="margin-left: 130px;">
+                    <h3 class="text-lg font-semibold mt-4">SAVE TIME</h3>
+                    <p class="text-gray-600">This feature saves the time of customer by check the availability of the product before visiting the store</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center hover-scale">
+                    <img src="images/o2.png" style="margin-left: 130px;">
+                    <h3 class="text-lg font-semibold mt-4"> FISH DETAILS</h3>
+                    <p class="text-gray-600">Display a wide range of fishes species with images ,description and the requirements</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center hover-scale">
+                    <img src="images/o4.png" style="margin-left: 130px;">
+                    <h3 class="text-lg font-semibold mt-4">CONTACT</h3>
+                    <p class="text-gray-600">  Provide a direct line of communication for customer to ask the question to the dealer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+ <!-- Our Story -->
+ <section class="py-16 bg-white">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">ABOUT</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <img src="images/Flowerhornn.jpg" alt="Our Journey" class="w-full h-80 object-cover rounded-lg shadow-lg">
+            <p class="text-gray-600 leading-relaxed">
+                Ornamental fish are captivating aquatic species that are primarily kept for decorative purposes in home aquariums and garden ponds. They come in a wide variety of shapes, sizes, and colors, making them a popular choice for both novice and experienced aquarists. Common types include goldfish, bettas, guppies, and tetras, each with its own unique characteristics and care requirements. The beauty of these fish can enhance the aesthetic appeal of any space, creating a serene and tranquil environment. Proper care, including water quality management, appropriate tank size, and compatible tank mates, is essential for their health and well-being. Many ornamental fish are bred specifically for their vibrant colors and patterns, leading to a diverse array of options for enthusiasts. Additionally, the ornamental fish trade has significant economic implications, supporting livelihoods in various regions around the world
+            </p>
+        </div>
+    </div>
+</section>
+
+    <!-- Products Section -->
+    <section class="py-16" style="background-color: white;">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">SHOPS</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                
+                <!-- Product 2 -->
+                <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                    <img src="images/rio.jpg" alt="RIO PETS" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mt-4" style="margin-left: 80px;">RIO PETS</h3>
+                    <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" style="margin-left: 80px;"><a href="rio.html">VIEW</a></button>
+                </div>
+                 <!-- Product 2 -->
+                 <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                    <img src="images/adhi.png" alt="RIO PETS" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mt-4" style="margin-left: 60px;">ADHITYA PETS</h3>
+                    <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" style="margin-left: 80px;"><a href="adithya.html">VIEW</a></button>
+                </div>
+                 <!-- Product 2 -->
+                 <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                    <img src="images/flower.jpg" alt="RIO PETS" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mt-4" style="margin-left: 50px;">FLOWERHORN PETS </h3>
+                    <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" style="margin-left: 80px;"><a href="flowerhorn.html">VIEW</a></button>
+                </div>
+                 <!-- Product 2 -->
+                 <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                    <img src="images/f4.png" alt="RIO PETS" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mt-4" style="margin-left: 50px;">KING AQUARIUM</h3>
+                    <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" style="margin-left: 80px;"><a href="king.html">VIEW</a></button>
+                </div>
+                 <!-- Product 2 -->
+                 <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                    <img src="images/noor.png" alt="RIO PETS" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mt-4" style="margin-left: 80px;">NOOR PETS</h3>
+                    <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" style="margin-left: 80px;"><a href="noor.html">VIEW</a></button>
+                </div>
+
+                <!-- More Products Here -->
+                
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-6 mt-10 text-white" style="margin-top: -20px;">
+        <div class="container mx-auto text-center">
+            <p>© 2025 Ornamental fish . All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            document.getElementById('loading').style.display = 'none'; // Hide loading GIF when the page is fully loaded
+            document.querySelectorAll('.fade-in').forEach(el => el.classList.add('show'));
+        };
+
+        // Fetch and display products
+        fetch("products.php")
+            .then(response => response.json())
+            .then(data => {
+                let productHTML = "";
+                data.forEach(product => {
+                    productHTML += `
+                        <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover rounded-lg">
+                            <h2 class="text-xl font-semibold text-gray-800 mt-4">${product.name}</h2>
+                            <p class="text-purple-500 font-bold">${product.price} INR</p>
+                            <p class="text-gray-600">${product.description}</p>
+                            <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" onclick="addToCart(${product.id})">Add to Cart</button>
+                        </div>`;
+                });
+                document.getElementById("products").innerHTML = productHTML;
+            });
+
+        function addToCart(productId) {
+            alert("Product " + productId + " added to cart!");
+        }
+    </script>
+    
+
+</body>
+</html>

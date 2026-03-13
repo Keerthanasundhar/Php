@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Fishipedia </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .hover-scale { transition: transform 0.3s ease-in-out; }
+        .hover-scale:hover { transform: scale(1.08); }
+        .cart-badge {
+            background-color: red;
+            color: white;
+            font-size: 14px;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed top-0 left-0 w-full z-50" style="background-color: aqua;">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" style="font-size: 30px; margin-left: 50px;"><b>FISHIPEDIA</b></a>
+            <ul class="flex space-x-6">
+                <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="index.php">Home</a></li>
+                <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="product.html">Shops</a></li>
+                <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="about.html">About</a></li>
+                <li><a class="text-gray-700 font-semibold hover:text-purple-700" href="contact.html">Contact</a></li>
+                <li class="relative">
+                    <a href="cart.html" class="text-gray-700 font-semibold hover:text-purple-700 flex items-center">
+                        <i class="fas fa-shopping-cart text-2xl"></i>
+                        <span id="cart-count" class="cart-badge hidden">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+   
+    <!-- Products Section -->
+    <section class="py-16" style="margin-top: 80px;">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">SHOPS</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                
+                <!-- Product 2 -->
+                <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                    <img src="images/rio.jpg" alt="RIO PETS" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mt-4" style="margin-left: 80px;">RIO PETS</h3>  <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" style="margin-left: 80px;"><a href="flowerhorn.html">VIEW</a></button>
+                </div>
+                 <!-- Product 2 -->
+                 <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                    <img src="images/adhi.png" alt="RIO PETS" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mt-4" style="margin-left: 60px;">ADHITYA PETS</h3>
+                    <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" style="margin-left: 80px;"><a href="flowerhorn.html">VIEW</a></button>
+                </div>
+                 <!-- Product 2 -->
+                 <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                    <img src="images/flower.jpg" alt="RIO PETS" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mt-4" style="margin-left: 50px;">FLOWERHORN PETS </h3>
+                    <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" style="margin-left: 80px;"><a href="flowerhorn.html">VIEW</a></button>
+                </div>
+                 <!-- Product 2 -->
+                 <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                    <img src="images/f4.png" alt="RIO PETS" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mt-4" style="margin-left: 50px;">KING AQUARIUM</h3>
+                    <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" style="margin-left: 80px;"><a href="king.html">VIEW</a></button>
+                </div>
+                 <!-- Product 2 -->
+                 <div class="bg-white rounded-lg shadow-lg p-4 hover-scale">
+                    <img src="images/noor.png" alt="RIO PETS" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mt-4" style="margin-left: 80px;">NOOR PETS</h3>
+                    <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition" style="margin-left: 80px;"><a href="noor.html">VIEW</a></button>
+                </div>
+
+                <!-- More Products Here -->
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-6 mt-10 text-white">
+        <div class="container mx-auto text-center">
+            <p>© 2025 Fishipedia . All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function saveStoreName(storeName) {
+    localStorage.setItem("storeName", storeName);
+    window.location.href = "checkout.html"; // Redirect to checkout
+}
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let cartCount = cart.length;
+            let cartBadge = document.getElementById("cart-count");
+            if (cartCount > 0) {
+                cartBadge.classList.remove("hidden");
+                cartBadge.innerText = cartCount;
+            } else {
+                cartBadge.classList.add("hidden");
+            }
+        }
+
+        function addToCart(id, name, image, price) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push({ id, name, image, price });
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartCount();
+            alert(name + " added to cart!");
+        }
+        
+function saveStoreName(storeName) {
+    console.log("Saving Store Name:", storeName); // Debugging log
+    localStorage.setItem("storeName", storeName);
+    window.location.href = "checkout.html"; // Redirect to checkout page
+}
+
+        window.onload = updateCartCount;
+    </script>
+
+</body>
+</html>

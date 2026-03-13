@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>body {
+        font-family: Arial, sans-serif;
+        background: url(body.jpg) no-repeat center center fixed;
+        background-size: cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    
+    .auth-container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        width: 350px;
+        text-align: center;
+        opacity: 0.95;
+    }
+    
+    
+    
+    
+    .auth-container h2 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+    
+    .auth-container .app-name {
+        color: #7a40f2;
+        font-weight: bold;
+    }
+    
+    .auth-container p {
+        color: #666;
+    }
+    
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    input {
+    
+        padding:5px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        width: 100%;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    
+    .forgot-password {
+        text-align: right;
+        display: block;
+        margin-bottom: 10px;
+        color: #7a40f2;
+        text-decoration: none;
+        font-size: 14px;
+    }
+    
+    .btn {
+        background: #7a40f2;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    
+    .signup-link {
+        color: #7a40f2;
+        text-decoration: none;
+    }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <h2>Welcome back to <span class="app-name">Fishipedia</span></h2>
+        <p>Log in to your account</p>
+        <form action="login.php" method="POST">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter your username" required>
+            
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+            
+            <a href="#" class="forgot-password">Forgot your password?</a>
+            
+            <button type="submit" class="btn">Submit</button>
+        </form>
+        <p>Don’t have an account yet? <a href="signup.html" class="signup-link">Sign up for free!</a></p>
+    </div>
+</body>
+</html>
